@@ -1,0 +1,24 @@
+enum OrderStatus {
+  CREATED
+  CONFIRMED
+  CANCELLED
+}
+
+type Order {
+  id: Int!
+  customerId: Int!
+  productId: Int!
+  quantity: Int!
+  totalAmount: Float!
+  status: OrderStatus!
+}
+
+type Query {
+  getOrder(id: Int!): Order
+  orders: [Order!]!
+}
+
+type Mutation {
+  createOrder(customerId: Int!, productId: Int!, quantity: Int!): Order!
+  updateOrderStatus(id: Int!, status: OrderStatus!): Order!
+}
